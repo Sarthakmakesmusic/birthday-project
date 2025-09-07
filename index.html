@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Saloni 🎉</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab&display=swap" rel="stylesheet">
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Roboto Slab', serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    h1 {
+      margin-top: 30px;
+      font-size: 2.5em;
+      color: #fff;
+      text-shadow: 2px 2px 4px #000;
+    }
+    button {
+      margin: 15px;
+      padding: 12px 25px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #ff6f61;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ff3b2e;
+    }
+    .cake {
+      margin: 20px auto;
+      width: 100px;
+      height: 120px;
+      background: #ff6f61;
+      border-radius: 10px;
+      position: relative;
+    }
+    .candle {
+      width: 10px;
+      height: 40px;
+      background: #fff;
+      position: absolute;
+      top: -40px;
+      left: 45px;
+    }
+    .flame {
+      width: 14px;
+      height: 20px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+      top: -20px;
+      left: -2px;
+      animation: flicker 0.3s infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: scaleY(1); }
+      to { transform: scaleY(1.3); }
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 40px;
+      height: 60px;
+      background: red;
+      border-radius: 50% 50% 50% 50%;
+      animation: floatUp 6s linear forwards;
+    }
+    @keyframes floatUp {
+      from { bottom: -150px; }
+      to { bottom: 100vh; }
+    }
+    .gift {
+      width: 120px;
+      height: 120px;
+      background: #ffd700;
+      margin: 20px auto;
+      position: relative;
+      cursor: pointer;
+    }
+    .gift:before, .gift:after {
+      content: "";
+      position: absolute;
+      background: red;
+    }
+    .gift:before {
+      width: 20px;
+      height: 120px;
+      left: 50px;
+    }
+    .gift:after {
+      height: 20px;
+      width: 120px;
+      top: 50px;
+    }
+    .lid {
+      width: 120px;
+      height: 30px;
+      background: #ffd700;
+      position: absolute;
+      top: -30px;
+      transition: top 0.5s;
+    }
+    .message {
+      display: block;
+      font-style: italic;
+      font-family: 'Roboto Slab', serif;
+      font-size: 1.3em;
+      margin: 20px;
+      color: #fff;
+      text-shadow: 1px 1px 2px #000;
+      white-space: pre-wrap;
+    }
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: 0;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      from { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday Saloni 🎂</h1>
+
+  <div class="cake">
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+  <button onclick="blowCandles()">Blow the Candles</button>
+  <button onclick="releaseBalloons()">Make it Rain Balloons 🎈</button>
+  <button onclick="playMusic()">Play Music 🎶</button>
+
+  <div class="gift" onclick="openGift()">
+    <div class="lid" id="lid"></div>
+  </div>
+  <div class="message" id="message"></div>
+
+  <!-- Background music -->
+  <audio id="birthdaySong" loop src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5ab6767c03.mp3?filename=happy-birthday-piano-version-11547.mp3"></audio>
+
+  <!-- Party popper sound -->
+  <audio id="popperSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7f3c8e0de2.mp3?filename=party-popper-1-11543.mp3"></audio>
+
+  <script>
+    const messageText = `Happiest birthday Saloni, me baghwan se jitna mere liye pray karta hu, the same I wish for you too.  
+Slayy kardena hain sabme aage jaake 💖
+From your brother, Sarthak 💙`;
+
+    function playMusic() {
+      document.getElementById("birthdaySong").play();
+    }
+
+    function blowCandles() {
+      document.getElementById("flame").style.display = "none";
+      alert("Make a wish 🎉");
+      playMusic();
+    }
+
+    function releaseBalloons() {
+      for (let i=0; i<20; i++) {
+        let b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = Math.random()*100 + "vw";
+        b.style.background = "hsl(" + Math.random()*360 + ",100%,50%)";
+        b.style.animationDuration = (4+Math.random()*3) + "s";
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(), 7000);
+      }
+    }
+
+    function openGift() {
+      document.getElementById("lid").style.top = "-80px";
+      document.getElementById("popperSound").play();
+      launchConfettiWaves();
+      typeMessage();
+    }
+
+    function launchConfettiWave() {
+      for (let i = 0; i < 40; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.backgroundColor = "hsl(" + Math.random() * 360 + ",100%,50%)";
+        c.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+      }
+    }
+
+    function launchConfettiWaves() {
+      launchConfettiWave();
+      setTimeout(launchConfettiWave, 800);
+      setTimeout(launchConfettiWave, 1600);
+      setTimeout(launchConfettiWave, 2400);
+    }
+
+    // Typewriter effect
+    function typeMessage() {
+      const messageDiv = document.getElementById("message");
+      messageDiv.innerHTML = "";
+      let i = 0;
+      const speed = 50; // milliseconds per character
+      function type() {
+        if (i < messageText.length) {
+          messageDiv.innerHTML += messageText.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+      type();
+    }
+  </script>
+</body>
+</html>
